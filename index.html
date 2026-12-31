@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#0a1c24" />
+  <title>BLUEWAKE — Offshore Racing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+  <script type="importmap">
+    {"imports":{"three":"https://unpkg.com/three@0.170.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <main id="game">
+    <canvas id="scene" aria-label="3D offshore powerboat race"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">B</span><span>BLUEWAKE<small>OFFSHORE SERIES · ROUND 04</small></span></div>
+      <div class="race-state"><i></i><span id="raceLabel">RACE IN PROGRESS</span></div>
+      <button id="weatherBtn" class="weather"><span class="sun-icon">☀</span><span><b id="weatherName">CLEAR</b><small>WIND <strong id="windReadout">08</strong> KTS</small></span><span class="chevron">⌄</span></button>
+    </header>
+    <section class="left-stack">
+      <div class="position-card"><small>POSITION</small><strong id="position">01<span>/ 04</span></strong><div class="pos-progress"><i></i></div></div>
+      <div class="lap-card"><small>COURSE</small><strong><span id="checkpoint">01</span><em> / 06</em></strong><div class="checkpoint-label" id="gateName">NORTH CUT</div></div>
+    </section>
+    <section class="timer"><small>RACE TIME</small><strong id="timer">00:00.0</strong><div class="best">BEST <span id="bestTime">—:—.—</span></div></section>
+    <div id="countdown" class="countdown"><span>3</span></div>
+    <div class="gate-toast" id="toast">CHECKPOINT CLEARED</div>
+    <div class="bottom-hud">
+      <div class="boat-data"><div class="speed"><strong id="speed">000</strong><span>KM/H</span></div><div class="rpm"><div class="rpm-label"><span>ENGINE RPM</span><b id="rpmValue">1,200</b></div><div class="rpm-bar"><i id="rpmBar"></i></div><div class="gear-row"><span>NEUTRAL</span><span id="gear">1</span><span>RACE TRIM</span></div></div></div>
+      <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>DRIVE</span><kbd class="space">SPACE</kbd><span>RESET</span></div>
+      <div class="camera-hint"><button id="cameraBtn">◉ <span>CHASE CAM</span></button><span>V · CAMERA</span></div>
+    </div>
+    <div class="touch-controls" aria-label="Touch boat controls"><button data-control="left">◀</button><button data-control="throttle">▲</button><button data-control="brake">▼</button><button data-control="right">▶</button></div>
+    <div class="weather-menu" id="weatherMenu"><button data-weather="clear">CLEAR <small>CALM WATER · 8 KTS</small></button><button data-weather="cloudy">OVERCAST <small>CHOP · 15 KTS</small></button><button data-weather="windy">SQUALL <small>HEAVY SWELL · 24 KTS</small></button></div>
+    <div class="finish-panel" id="finishPanel"><small>RACE COMPLETE</small><strong id="finalTime">00:00.0</strong><button id="restartBtn">RACE AGAIN ↗</button></div>
+    <div class="loading" id="loading"><div class="loader-mark">B</div><span>PREPARING THE COURSE</span></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
